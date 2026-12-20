@@ -1,0 +1,18 @@
+
+question,answer
+"What is Movie Buddy?","Movie Buddy is an AI-powered movie and TV show companion that helps users discover titles, explore entertainment information and ask movie-related questions."
+"What movies and TV shows are available?","Movie Buddy supports English-language movies and TV shows from different release years. You can search for titles using the search feature."
+"How can I search for a movie or TV show?","Enter the title in the search section. You can also use the available media type and year filters to narrow your results."
+"Can I search for movies from any year?","Yes! Movie Buddy supports searching across different release years. You can use the year filter to narrow your search."
+"What movie details can I find?","Depending on the available information, you can explore a movie's release date, genres, overview, cast, director, runtime and rating."
+"Can I explore TV show details?","Yes! You can explore TV show information, including its overview, cast, creators, seasons and episodes when the information is available."
+"Can I view episode information?","Yes! Movie Buddy provides season and episode information, including episode titles, summaries, air dates and ratings when available."
+"Can I save movies?","Yes! You can add titles to your watchlist and favourites for easier access."
+"How can I find action movies?","You can explore action-related titles using the available discovery and search features."
+"What is NLP?","Natural Language Processing is a branch of Artificial Intelligence that enables computers to process, analyse and understand human language."
+"How does the FAQ chatbot work?","The FAQ chatbot preprocesses user questions, converts text into numerical representations using TF-IDF, and compares them with stored FAQ questions using cosine similarity to identify the closest match."
+"What is TF-IDF?","TF-IDF stands for Term Frequency-Inverse Document Frequency. It represents text based on the importance of words within a collection of documents."
+"What is cosine similarity?","Cosine similarity measures how similar two numerical text vectors are by comparing the angle between them. It helps the chatbot identify the FAQ question most similar to the user's input."
+"Why does the chatbot preprocess text?","Text preprocessing removes unnecessary characters and common words, converts text to lowercase and tokenizes sentences to prepare them for text comparison."
+"What happens when the chatbot cannot understand a question?","If the similarity score is below the configured threshold, Movie Buddy returns a fallback message asking the user to try another question."
+"Does Movie Buddy use artificial intelligence?","Yes! Movie Buddy uses NLP techniques for FAQ matching and a Gemini-powered conversational component for broader movie-related conversations."

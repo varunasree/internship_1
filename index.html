@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Buddy | Your Movie Universe</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">M</div>
+                <span>Movie Buddy</span>
+            </div>
+
+            <div class="sidebar-section">
+
+                <p class="sidebar-label">MENU</p>
+
+                <button class="nav-item active" data-view="discover">
+                    <span>✦</span> Discover
+                </button>
+
+                <button class="nav-item" data-view="chat">
+                    <span>◉</span> Chat with Buddy
+                </button>
+
+                <button class="nav-item" data-view="search">
+                    <span>⌕</span> Search
+                </button>
+
+                <button class="nav-item" data-view="watchlist">
+                    <span>♡</span> My Watchlist
+                </button>
+
+                <button class="nav-item" data-view="favorites">
+                    <span>♥</span> Favourites
+                </button>
+
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">EXPLORE</p>
+
+                <button class="nav-item" data-genre="Action">Action</button>
+                <button class="nav-item" data-genre="Drama">Drama</button>
+                <button class="nav-item" data-genre="Comedy">Comedy</button>
+                <button class="nav-item" data-genre="Thriller">Thriller</button>
+                <button class="nav-item" data-genre="Romance">Romance</button>
+                <button class="nav-item" data-genre="Science Fiction">Sci-Fi</button>
+
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="buddy-status">
+                    <span class="status-dot"></span>
+                    Your Buddy is ready
+                </div>
+
+                <p>Made for movie lovers. 🍿</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+                    <p class="topbar-small">YOUR PERSONAL ENTERTAINMENT SPACE</p>
+                    <h2 id="page-heading">Discover your next obsession.</h2>
+                </div>
+
+                <button class="chat-shortcut" id="open-chat">
+                    ✦ Talk to Movie Buddy
+                </button>
+
+            </header>
+
+
+            <!-- DISCOVER VIEW -->
+
+            <section class="view active" id="discover-view">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <p class="eyebrow">WELCOME TO YOUR MOVIE UNIVERSE</p>
+
+                        <h1>
+                            Every story has<br>
+                            <span>a world waiting.</span>
+                        </h1>
+
+                        <p class="welcome-description">
+                            Discover films, explore unforgettable characters,
+                            and find your next favourite story.
+                        </p>
+
+                        <button class="primary-button" id="discover-chat">
+                            Let's talk movies <span>↗</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-decoration">
+                        <div class="hero-symbol">✦</div>
+                        <p>One more episode?</p>
+                        <span>Always.</span>
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="search-container">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        id="main-search"
+                        placeholder="Search movies, TV shows, actors..."
+                    >
+
+                    <button id="search-button">Search</button>
+
+                </div>
+
+
+                <!-- DISCOVERY FILTERS -->
+
+                <div class="discovery-header">
+
+                    <div>
+                        <p class="eyebrow">YOUR NEXT WATCH</p>
+                        <h2>Explore the universe</h2>
+                    </div>
+
+                    <div class="filter-controls">
+
+                        <select id="media-filter">
+                            <option value="all">Everything</option>
+                            <option value="movie">Movies</option>
+                            <option value="tv">TV Shows</option>
+                        </select>
+
+                        <select id="year-filter">
+                            <option value="">All years</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MOVIE GRID -->
+
+                <div class="movie-grid" id="movie-grid">
+
+                    <div class="loading-state">
+                        <div class="loader"></div>
+                        <p>Preparing your movie universe...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SEARCH VIEW -->
+
+            <section class="view" id="search-view">
+
+                <div class="section-intro">
+                    <p class="eyebrow">FIND YOUR NEXT STORY</p>
+                    <h1>Search everything.</h1>
+                    <p>Movies, television, and the people behind them.</p>
+                </div>
+
+                <div class="search-container">
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        id="advanced-search"
+                        placeholder="What are you looking for?"
+                    >
+
+                    <button id="advanced-search-button">Search</button>
+                </div>
+
+                <div id="search-results" class="movie-grid"></div>
+
+            </section>
+
+
+            <!-- CHAT VIEW -->
+
+            <section class="view" id="chat-view">
+
+                <div class="chat-layout">
+
+                    <div class="chat-heading">
+
+                        <p class="eyebrow">YOUR MOVIE CONVERSATION PARTNER</p>
+
+                        <h1>Hey, movie lover. <span>✦</span></h1>
+
+                        <p>
+                            What are we talking about today?
+                            Characters, theories, endings or recommendations?
+                        </p>
+
+                    </div>
+
+
+                    <div class="chat-window">
+
+                        <div class="chat-messages" id="chat-messages">
+
+                            <div class="message bot-message">
+
+                                <div class="message-avatar">M</div>
+
+                                <div class="message-content">
+                                    <p>
+                                        Heyyy! 🍿 I'm Movie Buddy.
+                                        Tell me what you've been watching,
+                                        or what you'd love to discover!
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="suggestion-chips">
+
+                            <button class="suggestion-chip">
+                                Explain a character
+                            </button>
+
+                            <button class="suggestion-chip">
+                                Recommend something
+                            </button>
+
+                            <button class="suggestion-chip">
+                                Fan theories
+                            </button>
+
+                            <button class="suggestion-chip">
+                                Compare two shows
+                            </button>
+
+                        </div>
+
+
+                        <form id="chat-form" class="chat-input-area">
+
+                            <input
+                                type="text"
+                                id="chat-input"
+                                placeholder="Ask me anything about movies or TV..."
+                                autocomplete="off"
+                            >
+
+                            <button type="submit" id="send-button">
+                                ↑
+                            </button>
+
+                        </form>
+
+                        <p class="chat-disclaimer">
+                            Movie Buddy can make mistakes. Verify important facts.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WATCHLIST VIEW -->
+
+            <section class="view" id="watchlist-view">
+
+                <div class="section-intro">
+                    <p class="eyebrow">SAVED FOR LATER</p>
+                    <h1>Your watchlist.</h1>
+                    <p>Stories waiting for their turn.</p>
+                </div>
+
+                <div class="movie-grid" id="watchlist-grid"></div>
+
+            </section>
+
+
+            <!-- FAVOURITES VIEW -->
+
+            <section class="view" id="favorites-view">
+
+                <div class="section-intro">
+                    <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+                    <h1>All-time favourites.</h1>
+                    <p>The stories you never get tired of.</p>
+                </div>
+
+                <div class="movie-grid" id="favorites-grid"></div>
+
+            </section>
+
+
+            <!-- TITLE DETAILS VIEW -->
+
+            <section class="view" id="details-view">
+
+                <button class="back-button" id="back-button">
+                    ← Back to discovery
+                </button>
+
+                <div id="title-details"></div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
